@@ -160,8 +160,10 @@ const themeGroups = [
       ["What is the name of Sauron’s emissary who speaks with the captains of the West?", "The Mouth of Sauron", "The Witch-king", "Gríma Wormtongue", "The Lieutenant of Barad-dûr", "The Mouth of Sauron is a Black Númenórean and the Dark Lord’s ambassador."],
       ["What is the name of the plain before the Black Gate?", "Dagorlad", "Núrnen", "Gorgoroth", "Lithlad", "Dagorlad, the Battle Plain, lies before the Morannon at Mordor’s northern border."],
       ["What is the name of the marshes where Frodo and Sam see dead faces in the water?", "The Dead Marshes", "The Nindalf", "The Brown Lands", "The Withered Heath", "The Dead Marshes lie between the Emyn Muil and the Black Gate."],
+      ["What is the name of Saurman's bird spies?", "Craban", "Crebain", "Black ravens", "Wargs", "The flock of crow like birds are called Crebain, identfied by Aragorn."],
       ["What is the name of Sauron’s volcanic mountain?", "Mount Doom", "Mindolluin", "Orodruin’s twin", "Thangorodrim", "Mount Doom, also called Orodruin, is the volcano where the One Ring was made and destroyed."],
       ["What are the Orcs called who serve Saruman at Isengard?", "Uruk-hai", "Mûmakil", "Olog-hai", "Easterlings", "Saruman breeds and commands Uruk-hai, larger Orcs able to march in daylight."]
+      
     ]
   },
   {
