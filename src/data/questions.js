@@ -446,7 +446,6 @@ const additionalFactsByTheme = {
     ["Who created the world of Arda?", "Eru Ilúvatar", "Aulë", "Manwë", "Melkor", "Eru Ilúvatar creates the world through the Music of the Ainur."],
     ["What are the Ainur?", "Spiritual beings created by Ilúvatar", "The first Men of Númenor", "The seven Dwarf-families", "The kings of the Elves", "The Ainur are the divine spirits who participate in the Music of Ilúvatar."],
     ["What are the Istari?", "Wizards sent to Middle-earth", "The nine Ringwraiths", "The seven Dwarf-lords", "The kings of Númenor", "The Istari are the wizards sent to Middle-earth to oppose Sauron."],
-    ["Which wizard is known as Radagast the Brown?", "Radagast", "Gandalf", "Saruman", "Alatar", "Radagast is one of the Istari and is called the Brown."],
     ["Which wizard leads the White Council before he betrays it?", "Saruman", "Gandalf", "Radagast", "Pallando", "Saruman is the head of the White Council before his allegiance to Sauron."],
     ["What is the name of the council that opposes Sauron’s return in Mirkwood?", "The White Council", "The Council of Elrond", "The Entmoot", "The Council of Gondor", "The White Council includes Gandalf, Saruman, Elrond, and Galadriel."],
     ["Who forged the Silmarils?", "Fëanor", "Celebrimbor", "Eärendil", "Thingol", "Fëanor creates the three Silmarils, jewels containing the light of the Two Trees."],
