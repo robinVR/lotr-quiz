@@ -16,7 +16,7 @@ const themeGroups = [
       ["Who was Bilbo’s father?", "Bungo Baggins", "Drogo Baggins", "Paladin Took", "Saradoc Brandybuck", "Bilbo was the son of Bungo Baggins and Belladonna Took."],
       ["Who were Frodo’s parents?", "Drogo Baggins and Primula Brandybuck", "Bungo Baggins and Belladonna Took", "Paladin Took and Eglantine Banks", "Saradoc Brandybuck and Esmeralda Took", "Frodo was the only child of Drogo Baggins and Primula Brandybuck."],
       ["On what date do Bilbo and Frodo share their birthday?", "September 22", "March 25", "October 6", "December 25", "Bilbo and Frodo were both born on September 22, in different years."],
-      ["How old is Bilbo at the start of his eleventy-first birthday party?", "111", "100", "99", "131", "Bilbo’s famous party celebrates his 111th birthday."],
+      ["How old is Bilbo when he leaves the Shire for the last time?", "111", "100", "99", "131", "Bilbo’s famous party celebrates his 111th birthday."],
       ["Which Farthing of the Shire contains Hobbiton?", "The Westfarthing", "The Eastfarthing", "The Northfarthing", "The Southfarthing", "Hobbiton lies in the Westfarthing."],
       ["What is the chief town of the Shire?", "Michel Delving", "Hobbiton", "Tuckborough", "Buckland", "Michel Delving is the largest town and the traditional centre of the Shire."],
       ["Who is the Mayor of Michel Delving during the War of the Ring?", "Will Whitfoot", "Paladin Took", "Saradoc Brandybuck", "Hamfast Gamgee", "Will Whitfoot is the Mayor of Michel Delving during the events of the story."],
