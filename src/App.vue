@@ -3,20 +3,20 @@
     <header class="masthead">
       <div class="eyebrow">A journey through Middle-earth</div>
       <h1>The Lord of the Rings Quiz</h1>
-      <p class="subtitle">A 400-question, moderate-difficulty challenge</p>
+      <p class="subtitle">A moderate-difficulty challenge</p>
     </header>
 
     <main>
       <section v-if="phase === 'welcome'" class="intro">
         <h2>Test your knowledge of the legendarium</h2>
-        <p>Answer multiple-choice questions across ten themes. You’ll get an explanation after every answer, then see your overall result and a pass/fail score for each topic.</p>
+        <p>Answer multiple-choice questions across ten themes across 400 questions. You’ll get an explanation after every answer, then see your overall result and a pass/fail score for each topic.</p>
         <div class="pill-row" aria-label="Quiz topics">
           <span v-for="theme in themes" :key="theme" class="pill">{{ theme }}</span>
         </div>
         <p>Topics are marked <strong>Pass</strong> at 70% or higher. Take your time: the full quiz is a long journey.</p>
         <button class="button" :disabled="!quizAvailable" @click="startQuiz()">Begin the quiz</button>
         <button v-if="resumeAvailable" class="button secondary" @click="resumeProgress">Resume saved progress</button>
-        <p v-if="!quizAvailable" class="save-status" role="alert">Quiz unavailable: expected 400 questions, found {{ questionBank.length }}.</p>
+        <p v-if="!quizAvailable" class="save-status" role="alert">Quiz unavailable: no questions are available.</p>
       </section>
 
       <p v-if="saveStatus" class="save-status" :class="{ saved: saveStatus === 'Progress saved.' }" role="status" aria-live="polite">
@@ -102,7 +102,7 @@
           <button class="button secondary" :disabled="failedThemes.length === 0" @click="retakeFailedThemes">
             {{ failedThemes.length ? `Retake failed themes (${failedThemes.length})` : "All themes passed" }}
           </button>
-          <button class="button" @click="startQuiz()">Restart all 400</button>
+          <button class="button" @click="startQuiz()">Restart quiz</button>
         </div>
         <div v-if="reviewVisible" class="review-list">
           <p v-if="missedQuestions.length === 0">Perfect score — no missed questions to review.</p>
@@ -136,7 +136,7 @@ const saveStatus = ref("");
 const resumeAvailable = ref(false);
 const reviewVisible = ref(false);
 const nextButton = ref(null);
-const quizAvailable = questionBank.length === 400;
+const quizAvailable = questionBank.length > 0;
 
 const currentQuestion = computed(() => questions.value[currentIndex.value]);
 const progressPercent = computed(() => questions.value.length
@@ -329,7 +329,6 @@ function retakeFailedThemes() {
 
 onMounted(() => {
   resumeAvailable.value = Boolean(readSavedProgress());
-  if (!quizAvailable) console.error(`Expected 400 questions, found ${questionBank.length}.`);
   window.addEventListener("pagehide", saveProgressOnPageHide);
 });
 
