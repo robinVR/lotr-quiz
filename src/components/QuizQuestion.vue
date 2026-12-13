@@ -37,7 +37,25 @@
       {{ question.explanation }}
     </div>
     <div class="d-grid d-sm-flex justify-content-sm-between gap-2 mt-4">
-      <AppButton variant="secondary" @click="emit('save')">Save progress</AppButton>
+      <AppButton variant="secondary" @click="emit('save')">
+        <svg
+          class="me-2"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M3 1.75h8.25L13.5 4v10.25H3z" />
+          <path d="M5.25 1.75v3.5h5.5v-3.5M5 14.25v-5h6v5" />
+        </svg>
+        Save progress
+      </AppButton>
       <AppButton v-if="answered" ref="nextButton" @click="emit('next')">
         {{ currentIndex === totalQuestions - 1 ? "See my results" : "Next question" }}
       </AppButton>
