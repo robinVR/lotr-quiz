@@ -130,8 +130,7 @@ const themeGroups = [
       ["Which Gondorian stronghold guards the pass into Mordor?", "The Tower of Cirith Ungol", "The Hornburg", "The Tower of Ecthelion", "The Argonath", "The Tower of Cirith Ungol stands above the pass into Mordor and later holds Frodo captive."],
       ["What is the name of Faramir’s refuge in Ithilien?", "Henneth Annûn", "Henneth Rhûn", "Osgiliath", "Dol Amroth", "Henneth Annûn, the Window of the Sunset, is Faramir’s hidden refuge in Ithilien."],
       ["Who becomes king of Gondor after Sauron is defeated?", "Aragorn", "Faramir", "Éomer", "Imrahil", "Aragorn is crowned King Elessar and reunites the kingdoms of Gondor and Arnor."],
-      ["What is the name of the crown Aragorn receives at his coronation?", "The Winged Crown", "The Iron Crown", "The Crown of Durin", "The Silver Helm", "Aragorn is crowned with the Winged Crown, the traditional crown of Gondor."],
-      ["Which city is the seat of the Prince of Dol Amroth?", "Dol Amroth", "Pelargir", "Linhir", "Lossarnach", "Dol Amroth is a coastal city ruled by the Prince of Dol Amroth, allied with Gondor."]
+      ["What is the name of the crown Aragorn receives at his coronation?", "The Winged Crown", "The Iron Crown", "The Crown of Durin", "The Silver Helm", "Aragorn is crowned with the Winged Crown, the traditional crown of Gondor."]
     ]
   },
   {
@@ -208,7 +207,8 @@ const themeGroups = [
       ["What is the name of the Ent gathering where the Ents decide to attack Isengard?", "The Entmoot", "The White Council", "The Muster of Rohan", "The Council of Elrond", "The Entmoot at Derndingle is the gathering where the Ents decide to march on Isengard."],
       ["What are the Ents?", "Tree-herds who tend the forests", "Elven warriors of Lothlórien", "Dwarven miners", "The spirits of the Ringwraiths", "Ents are ancient shepherds of trees who awaken and attack Isengard."],
       ["What is the name of the last battle at the Shire after the Ring is destroyed?", "The Battle of Bywater", "The Battle of Greenfields", "The Battle of Bree", "The Battle of the Brandywine", "The Battle of Bywater is the final fight of the War of the Ring in the Shire."],
-      ["What is the name of the age that begins after Sauron’s defeat?", "The Fourth Age", "The Third Age", "The Second Age", "The Age of the Trees", "With the One Ring destroyed and Sauron defeated, the dominion of Men and the Fourth Age begin."]
+      ["What is the name of the age that begins after Sauron’s defeat?", "The Fourth Age", "The Third Age", "The Second Age", "The Age of the Trees", "With the One Ring destroyed and Sauron defeated, the dominion of Men and the Fourth Age begin."],
+      ["How did Númenor fall in the Second Age?", "A great flood", "A great fire", "Sauron conquered it by force", "A plague", "After Ar-Pharazôn's fleet attacked Aman, Eru caused a great wave to destroy Númenor."]
     ]
   }
 ];
@@ -456,7 +456,7 @@ const additionalFactsByTheme = {
     ["Who is Beren’s Elven beloved?", "Lúthien", "Idril", "Galadriel", "Nimrodel", "Beren and Lúthien are the famous mortal-Man and Elf couple of the First Age."],
     ["Who carries a Silmaril across the sky in his ship?", "Eärendil", "Elrond", "Elros", "Isildur", "Eärendil sails west with a Silmaril and becomes a star in the sky."],
     ["What is the name of Eärendil’s ship?", "Vingilot", "Nimloth", "Alcarondas", "Nauglamír", "Eärendil’s ship is Vingilot."],
-    ["What happens to Númenor at the end of the Second Age?", "It is destroyed and sinks beneath the sea", "It becomes the Shire", "It is conquered by Rohan", "It is hidden in Mirkwood", "Númenor is destroyed after its people challenge the Valar."],
+    ["What was Númenor’s royal capital?", "Armenelos", "Rómenna", "Andúnië", "Eldalondë", "Armenelos was the royal capital and seat of the Kings of Númenor."],
     ["Who is the last king of Númenor?", "Ar-Pharazôn", "Elendil", "Elros", "Isildur", "Ar-Pharazôn is the last king of Númenor before its downfall."],
     ["What name do the Dúnedain give to the Downfall of Númenor?", "Akallabêth", "Dagorlad", "Nirnaeth Arnoediad", "Dagor Bragollach", "Akallabêth is the name of the Downfall of Númenor."],
     ["What is the name of the great battle that ends the First Age?", "The War of Wrath", "The Battle of Bywater", "The War of the Ring", "The Last Alliance", "The War of Wrath defeats Morgoth and brings the First Age to a close."],
