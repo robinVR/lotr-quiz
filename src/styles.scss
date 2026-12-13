@@ -64,34 +64,37 @@ main { background: $color-panel; border: 1px solid $color-line; border-radius: 1
 .intro p { font: 1.05rem/1.75 $font-sans; color: $color-body-copy; }
 .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 28px; }
 .pill { border: 1px solid $color-line; border-radius: 999px; padding: 8px 12px; color: $color-pill-text; font: .83rem $font-sans; background: $color-pill-background; }
-.button {
+.btn {
   border: 0;
   border-radius: 9px;
-  background: $color-green;
-  color: $color-white;
   padding: 13px 20px;
   font: 700 .96rem $font-sans;
   cursor: pointer;
   transition: background .15s, transform .15s;
 
-  &:hover { background: $color-green-dark; transform: translateY(-1px); }
+  &:hover { transform: translateY(-1px); }
   &:disabled { opacity: .48; cursor: not-allowed; transform: none; }
-
-  &.secondary {
-    background: $color-button-secondary;
-    color: $color-ink;
-
-    &:hover { background: $color-button-secondary-hover; }
-  }
 }
 
-.button:focus-visible, .choice:focus-visible, .text-button:focus-visible { outline: 3px solid $color-gold; outline-offset: 3px; }
+.btn-primary {
+  background: $color-green;
+
+  &:hover { background: $color-green-dark; }
+}
+
+.btn-secondary {
+  background: $color-button-secondary;
+  color: $color-ink;
+
+  &:hover { background: $color-button-secondary-hover; color: $color-ink; }
+}
+
+.btn:focus-visible, .choice:focus-visible, .text-button:focus-visible { outline: 3px solid $color-gold; outline-offset: 3px; }
 .save-status { margin: 14px 0 0; color: $color-muted; font: .9rem/1.5 $font-sans; }
-.save-status.saved { color: $color-status-pass-text; font-weight: 700; }
 .quiz-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 8px; font: .88rem $font-sans; color: $color-muted; }
 .topic-label { color: $color-green; font-weight: 700; }
-.progress-track { height: 7px; background: $color-progress-track; border-radius: 99px; overflow: hidden; margin: 12px 0 30px; }
-.progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, $color-green, $color-progress-end); transition: width .25s ease; }
+.quiz-progress { height: 7px; background: $color-progress-track; border-radius: 99px; overflow: hidden; margin: 12px 0 30px; }
+.quiz-progress .progress-bar { background: linear-gradient(90deg, $color-green, $color-progress-end); transition: width .25s ease; }
 .question { margin: 0 0 24px; font-size: clamp(1.35rem, 3.7vw, 1.9rem); line-height: 1.42; font-weight: 500; }
 .choices { display: grid; gap: 11px; }
 .choice {
@@ -129,10 +132,16 @@ main { background: $color-panel; border: 1px solid $color-line; border-radius: 1
 .results-top p { color: $color-muted; font: 1rem/1.6 $font-sans; }
 .section-title { margin: 28px 0 12px; font-size: 1.4rem; font-weight: 500; }
 .table-wrap { overflow-x: auto; border: 1px solid $color-line; border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; font: .92rem $font-sans; }
-th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid $color-line; }
-th { background: $color-table-heading-background; color: $color-table-heading-text; font-size: .79rem; letter-spacing: .04em; text-transform: uppercase; }
-tbody tr:last-child td { border-bottom: 0; }
+.table-wrap .table { width: 100%; border-collapse: collapse; font: .92rem $font-sans; }
+.table-wrap .table > :not(caption) > * > * { padding: 12px 14px; text-align: left; border-bottom: 1px solid $color-line; }
+.table-wrap .table > thead > tr > th {
+  background: $color-table-heading-background;
+  color: $color-table-heading-text;
+  font-size: .79rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.table-wrap .table > tbody > tr:last-child > td { border-bottom: 0; }
 .status {
   display: inline-block;
   border-radius: 999px;
@@ -160,7 +169,7 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 540px) {
   .shell { width: min(100% - 20px, 920px); padding-top: 22px; }
   .quiz-header { align-items: flex-start; }
-  .quiz-footer .button { flex: 1 1 100%; }
-  th, td { padding: 10px 9px; }
-  .result-actions .button { flex: 1 1 100%; }
+  .quiz-footer .btn { flex: 1 1 100%; }
+  .table-wrap .table > :not(caption) > * > * { padding: 10px 9px; }
+  .result-actions .btn { flex: 1 1 100%; }
 }

@@ -1,124 +1,60 @@
 <template>
   <div class="shell">
-    <header class="masthead">
-      <div class="eyebrow">A journey through Middle-earth</div>
-      <h1>The Lord of the Rings Quiz</h1>
-      <p class="subtitle">A moderate-difficulty challenge</p>
-    </header>
+    <AppHeader />
 
     <main>
-      <section v-if="phase === 'welcome'" class="intro">
-        <h2>Test your knowledge of the legendarium</h2>
-        <p>Answer multiple-choice questions across ten themes across 400 questions. You’ll get an explanation after every answer, then see your overall result and a pass/fail score for each topic.</p>
-        <div class="pill-row" aria-label="Quiz topics">
-          <span v-for="theme in themes" :key="theme" class="pill">{{ theme }}</span>
-        </div>
-        <p>Topics are marked <strong>Pass</strong> at 70% or higher. Take your time: the full quiz is a long journey.</p>
-        <button class="button" :disabled="!quizAvailable" @click="startQuiz()">Begin the quiz</button>
-        <button v-if="resumeAvailable" class="button secondary" @click="resumeProgress">Resume saved progress</button>
-        <p v-if="!quizAvailable" class="save-status" role="alert">Quiz unavailable: no questions are available.</p>
-      </section>
+      <WelcomeScreen
+        v-if="phase === 'welcome'"
+        :themes="themes"
+        :resume-available="resumeAvailable"
+        :quiz-available="quizAvailable"
+        @start="startQuiz()"
+        @resume="resumeProgress"
+      />
 
-      <p v-if="saveStatus" class="save-status" :class="{ saved: saveStatus === 'Progress saved.' }" role="status" aria-live="polite">
-        {{ saveStatus }}
-      </p>
+      <SaveStatus :message="saveStatus" :toast-trigger="saveToastTrigger" />
 
-      <section v-if="phase === 'quiz'" aria-live="polite">
-        <div class="quiz-header">
-          <span>Question {{ currentIndex + 1 }} of {{ questions.length }}</span>
-          <span class="topic-label">{{ currentQuestion.theme }}</span>
-        </div>
-        <div
-          class="progress-track"
-          role="progressbar"
-          aria-label="Quiz progress"
-          aria-valuemin="0"
-          :aria-valuemax="questions.length"
-          :aria-valuenow="currentIndex"
-        >
-          <div class="progress-fill" :style="{ width: `${progressPercent}%` }"></div>
-        </div>
-        <h2 class="question">{{ currentQuestion.prompt }}</h2>
-        <div class="choices">
-          <button
-            v-for="option in currentOptions"
-            :key="option"
-            class="choice"
-            :class="{
-              correct: answered && option === currentQuestion.answer,
-              incorrect: answered && option === selectedAnswer && option !== currentQuestion.answer
-            }"
-            :disabled="answered"
-            @click="submitAnswer(option)"
-          >
-            {{ option }}
-          </button>
-        </div>
-        <div v-if="answered" class="feedback" :class="{ wrong: !isCorrectCurrent }" role="status" aria-live="polite">
-          <strong>{{ feedbackHeading }}</strong>
-          {{ currentQuestion.explanation }}
-        </div>
-        <div class="quiz-footer">
-          <button class="button secondary" @click="saveProgress()">Save progress</button>
-          <button v-if="answered" ref="nextButton" class="button" @click="nextQuestion">
-            {{ currentIndex === questions.length - 1 ? "See my results" : "Next question" }}
-          </button>
-        </div>
-      </section>
+      <QuizQuestion
+        v-if="phase === 'quiz'"
+        :question="currentQuestion"
+        :current-index="currentIndex"
+        :total-questions="questions.length"
+        :progress-percent="progressPercent"
+        :options="currentOptions"
+        :answered="answered"
+        :selected-answer="selectedAnswer"
+        :is-correct="isCorrectCurrent"
+        :feedback-heading="feedbackHeading"
+        @answer="submitAnswer"
+        @save="saveProgress()"
+        @next="nextQuestion"
+      />
 
-      <section v-if="phase === 'results'">
-        <div class="results-top">
-          <div class="eyebrow">Journey complete</div>
-          <div class="score">{{ overallPercent }}%</div>
-          <p>
-            {{ correctCount }} correct out of {{ questions.length }}.
-            {{ overallPercent >= passMark ? "You passed the overall challenge!" : "Keep exploring Middle-earth and try again." }}
-          </p>
-        </div>
-        <h2 class="section-title">Your results by theme</h2>
-        <p class="subtitle">Pass mark: 70% in each topic</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Theme</th><th>Score</th><th>Result</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="result in themeResults" :key="result.name">
-                <td>{{ result.name }}</td>
-                <td>{{ result.correct }}/{{ result.total }} ({{ result.percent }}%)</td>
-                <td>
-                  <span class="status" :class="result.passed ? 'pass' : 'fail'">
-                    {{ result.passed ? "Pass" : "Needs work" }}
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="result-actions">
-          <button class="button secondary" @click="toggleReview">
-            {{ reviewVisible ? "Hide review" : "Review missed questions" }}
-          </button>
-          <button class="button secondary" :disabled="failedThemes.length === 0" @click="retakeFailedThemes">
-            {{ failedThemes.length ? `Retake failed themes (${failedThemes.length})` : "All themes passed" }}
-          </button>
-          <button class="button" @click="startQuiz()">Restart quiz</button>
-        </div>
-        <div v-if="reviewVisible" class="review-list">
-          <p v-if="missedQuestions.length === 0">Perfect score — no missed questions to review.</p>
-          <article v-for="(question, index) in missedQuestions" :key="question.prompt" class="review-item">
-            <strong>{{ index + 1 }}. {{ question.prompt }}</strong>
-            <p>Your answer: {{ question.selected }}</p>
-            <p>Correct answer: {{ question.answer }} — {{ question.explanation }}</p>
-          </article>
-        </div>
-      </section>
+      <QuizResults
+        v-if="phase === 'results'"
+        :overall-percent="overallPercent"
+        :overall-passed="overallPercent >= passMark"
+        :correct-count="correctCount"
+        :total-questions="questions.length"
+        :theme-results="themeResults"
+        :failed-themes="failedThemes"
+        :review-visible="reviewVisible"
+        :missed-questions="missedQuestions"
+        @toggle-review="toggleReview"
+        @retake-failed-themes="retakeFailedThemes"
+        @restart="startQuiz()"
+      />
     </main>
   </div>
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import AppHeader from "./components/AppHeader.vue";
+import QuizQuestion from "./components/QuizQuestion.vue";
+import QuizResults from "./components/QuizResults.vue";
+import SaveStatus from "./components/SaveStatus.vue";
+import WelcomeScreen from "./components/WelcomeScreen.vue";
 import { questionBank, themes } from "./data/questions.js";
 
 const passMark = 70;
@@ -133,9 +69,9 @@ const answered = ref(false);
 const currentOptions = ref([]);
 const selectedAnswer = ref(null);
 const saveStatus = ref("");
+const saveToastTrigger = ref(0);
 const resumeAvailable = ref(false);
 const reviewVisible = ref(false);
-const nextButton = ref(null);
 const quizAvailable = questionBank.length > 0;
 
 const currentQuestion = computed(() => questions.value[currentIndex.value]);
@@ -239,12 +175,11 @@ function saveProgress({ showStatus = true } = {}) {
       selectedAnswer: selectedAnswer.value
     }));
     if (showStatus) {
-      setSaveStatus("Progress saved.");
+      setSaveStatus("Saved quiz progress");
+      saveToastTrigger.value++;
     }
   } catch (error) {
-    if (showStatus) {
-      setSaveStatus("Could not save progress in this browser. Check your browser’s storage settings.");
-    }
+    if (showStatus) setSaveStatus("Could not save progress in this browser. Check your browser’s storage settings.");
     console.error("Could not save quiz progress.", error);
   }
 }
@@ -279,7 +214,6 @@ function submitAnswer(selected) {
   correctCount.value += Number(isCorrect);
   if (!isCorrect) missedQuestions.value.push({ ...question, selected });
   answered.value = true;
-  nextTick(() => nextButton.value?.focus());
 }
 
 function nextQuestion() {

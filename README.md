@@ -1,6 +1,6 @@
 # Lord of the Rings Quiz
 
-A Vue 3 quiz app built with Vite and Sass. The question bank is kept separately from the app UI, and the production build is a static site that can be hosted on GitHub Pages or another static host.
+A Vue 3 quiz app built with Vite, Bootstrap 5, and Sass. The question bank is kept separately from reusable Vue components, and the production build is a static site that can be hosted on GitHub Pages or another static host.
 
 ## Requirements
 
@@ -28,6 +28,7 @@ The GitHub Actions workflow builds and tests the project on pushes and pull requ
 
 - 400 distinct multiple-choice questions across ten themes
 - Sass variables and nested SCSS styles
+- Bootstrap 5 buttons, progress bar, and table styles
 - Instant right/wrong feedback with explanations
 - Overall percentage and theme-by-theme scores, with a 70% pass mark
 - Missed-question review and retakes for themes below the pass mark
