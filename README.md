@@ -27,8 +27,8 @@ The GitHub Actions workflow builds and tests the project on pushes and pull requ
 ## Features
 
 - 400 distinct multiple-choice questions across ten themes
-- Sass variables and nested SCSS styles
-- Bootstrap 5 buttons, progress bar, and table styles
+- Bootstrap Sass theme customized with Sass variables
+- Bootstrap Sass components and utilities for layout, cards, buttons, alerts, progress, tables, and badges
 - Instant right/wrong feedback with explanations
 - Overall percentage and theme-by-theme scores, with a 70% pass mark
 - Missed-question review and retakes for themes below the pass mark
