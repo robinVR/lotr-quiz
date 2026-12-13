@@ -15,11 +15,11 @@
       aria-live="polite"
       aria-atomic="true"
     >
-      <div class="toast-header">
-        <strong class="me-auto">Quiz</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      <div class="toast-header bg-success text-white">
+        <strong class="me-auto fw-bold">Quiz</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
       </div>
-      <div class="toast-body">{{ savedMessage }}</div>
+      <div class="toast-body fw-bold">{{ savedMessage }}</div>
     </div>
   </div>
 </template>
