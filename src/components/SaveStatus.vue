@@ -1,7 +1,7 @@
 <template>
   <p
     v-if="message && message !== savedMessage"
-    class="save-status"
+    class="alert alert-danger mb-3"
     role="status"
     aria-live="polite"
   >

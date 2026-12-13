@@ -1,8 +1,8 @@
 <template>
-  <div class="shell">
+  <div class="container py-4">
     <AppHeader />
 
-    <main>
+    <main class="card shadow-lg p-3 p-md-5">
       <WelcomeScreen
         v-if="phase === 'welcome'"
         :themes="themes"

@@ -1,19 +1,21 @@
 <template>
-  <section class="intro">
+  <section class="text-center mx-auto">
     <h2>Test your knowledge of the legendarium</h2>
-    <p>
+    <p class="fs-5">
       Answer 400 multiple-choice questions across ten themes. You’ll get an explanation after every answer, then see
       your overall result and a pass/fail score for each topic.
     </p>
-    <div class="pill-row" aria-label="Quiz topics">
-      <span v-for="theme in themes" :key="theme" class="pill">{{ theme }}</span>
+    <div class="d-flex flex-wrap justify-content-center gap-2 my-4" aria-label="Quiz topics">
+      <span v-for="theme in themes" :key="theme" class="badge rounded-pill bg-light text-dark border fw-normal">
+        {{ theme }}
+      </span>
     </div>
     <p>Topics are marked <strong>Pass</strong> at 70% or higher. Take your time: the full quiz is a long journey.</p>
-    <AppButton :disabled="!quizAvailable" @click="emit('start')">Begin the quiz</AppButton>
-    <AppButton v-if="resumeAvailable" variant="secondary" @click="emit('resume')">
+    <AppButton class="mt-2 me-2" :disabled="!quizAvailable" @click="emit('start')">Begin the quiz</AppButton>
+    <AppButton v-if="resumeAvailable" class="mt-2" variant="secondary" @click="emit('resume')">
       Resume saved progress
     </AppButton>
-    <p v-if="!quizAvailable" class="save-status" role="alert">Quiz unavailable: no questions are available.</p>
+    <p v-if="!quizAvailable" class="alert alert-danger mt-3" role="alert">Quiz unavailable: no questions are available.</p>
   </section>
 </template>
 

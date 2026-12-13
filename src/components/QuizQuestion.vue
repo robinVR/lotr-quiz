@@ -1,11 +1,11 @@
 <template>
   <section aria-live="polite">
-    <div class="quiz-header">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-2 small text-body-secondary">
       <span>Question {{ currentIndex + 1 }} of {{ totalQuestions }}</span>
-      <span class="topic-label">{{ question.theme }}</span>
+      <span class="text-primary fw-bold">{{ question.theme }}</span>
     </div>
     <div
-      class="progress quiz-progress"
+      class="progress mb-4"
       role="progressbar"
       aria-label="Quiz progress"
       aria-valuemin="0"
@@ -14,15 +14,17 @@
     >
       <div class="progress-bar" :style="{ width: `${progressPercent}%` }"></div>
     </div>
-    <h2 class="question">{{ question.prompt }}</h2>
-    <div class="choices">
+    <h2 class="h3 mb-4">{{ question.prompt }}</h2>
+    <div class="d-grid gap-2">
       <button
         v-for="option in options"
         :key="option"
-        class="choice"
+        class="btn fw-normal text-start w-100 border"
         :class="{
-          correct: answered && option === question.answer,
-          incorrect: answered && option === selectedAnswer && option !== question.answer
+          'opacity-100': answered,
+          'btn-light': !answered || (option !== question.answer && option !== selectedAnswer),
+          'btn-success': answered && option === question.answer,
+          'btn-danger': answered && option === selectedAnswer && option !== question.answer
         }"
         :disabled="answered"
         @click="emit('answer', option)"
@@ -30,11 +32,11 @@
         {{ option }}
       </button>
     </div>
-    <div v-if="answered" class="feedback" :class="{ wrong: !isCorrect }" role="status" aria-live="polite">
-      <strong>{{ feedbackHeading }}</strong>
+    <div v-if="answered" class="alert mt-4" :class="isCorrect ? 'alert-success' : 'alert-danger'" role="status" aria-live="polite">
+      <strong class="d-block mb-1">{{ feedbackHeading }}</strong>
       {{ question.explanation }}
     </div>
-    <div class="quiz-footer">
+    <div class="d-grid d-sm-flex justify-content-sm-between gap-2 mt-4">
       <AppButton variant="secondary" @click="emit('save')">Save progress</AppButton>
       <AppButton v-if="answered" ref="nextButton" @click="emit('next')">
         {{ currentIndex === totalQuestions - 1 ? "See my results" : "Next question" }}

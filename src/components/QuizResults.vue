@@ -1,18 +1,18 @@
 <template>
   <section>
-    <div class="results-top">
-      <div class="eyebrow">Journey complete</div>
-      <div class="score">{{ overallPercent }}%</div>
-      <p>
+    <div class="text-center mb-4">
+      <div class="text-primary text-uppercase fw-bold small letter-spaced">Journey complete</div>
+      <div class="display-1 text-primary lh-1 my-2">{{ overallPercent }}%</div>
+      <p class="text-body-secondary">
         {{ correctCount }} correct out of {{ totalQuestions }}.
         {{ overallPassed ? "You passed the overall challenge!" : "Keep exploring Middle-earth and try again." }}
       </p>
     </div>
-    <h2 class="section-title">Your results by theme</h2>
-    <p class="subtitle">Pass mark: 70% in each topic</p>
-    <div class="table-wrap">
+    <h2 class="h4 mt-4 mb-2">Your results by theme</h2>
+    <p class="text-body-secondary">Pass mark: 70% in each topic</p>
+    <div class="table-responsive border rounded">
       <table class="table table-hover align-middle mb-0">
-        <thead>
+        <thead class="table-light small text-uppercase">
           <tr><th>Theme</th><th>Score</th><th>Result</th></tr>
         </thead>
         <tbody>
@@ -20,7 +20,7 @@
             <td>{{ result.name }}</td>
             <td>{{ result.correct }}/{{ result.total }} ({{ result.percent }}%)</td>
             <td>
-              <span class="status" :class="result.passed ? 'pass' : 'fail'">
+              <span class="badge rounded-pill" :class="result.passed ? 'text-bg-success' : 'text-bg-danger'">
                 {{ result.passed ? "Pass" : "Needs work" }}
               </span>
             </td>
@@ -28,7 +28,7 @@
         </tbody>
       </table>
     </div>
-    <div class="result-actions">
+    <div class="d-grid d-sm-flex flex-wrap gap-2 mt-4">
       <AppButton variant="secondary" @click="emit('toggle-review')">
         {{ reviewVisible ? "Hide review" : "Review missed questions" }}
       </AppButton>
@@ -41,12 +41,12 @@
       </AppButton>
       <AppButton @click="emit('restart')">Restart quiz</AppButton>
     </div>
-    <div v-if="reviewVisible" class="review-list">
+    <div v-if="reviewVisible" class="mt-3">
       <p v-if="missedQuestions.length === 0">Perfect score — no missed questions to review.</p>
-      <article v-for="(question, index) in missedQuestions" :key="question.prompt" class="review-item">
+      <article v-for="(question, index) in missedQuestions" :key="question.prompt" class="border-top py-3">
         <strong>{{ index + 1 }}. {{ question.prompt }}</strong>
-        <p>Your answer: {{ question.selected }}</p>
-        <p>Correct answer: {{ question.answer }} — {{ question.explanation }}</p>
+        <p class="small text-body-secondary mb-1">Your answer: {{ question.selected }}</p>
+        <p class="small text-body-secondary mb-1">Correct answer: {{ question.answer }} — {{ question.explanation }}</p>
       </article>
     </div>
   </section>
