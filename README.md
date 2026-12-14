@@ -36,3 +36,4 @@ The GitHub Actions workflow builds and tests the project on pushes and pull requ
 - Responsive layout and keyboard-accessible answer buttons
 
 Saved progress is kept in the current browser’s local storage; it is not synchronized to a server.
+Test.
