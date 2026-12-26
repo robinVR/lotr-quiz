@@ -11,9 +11,18 @@
       </span>
     </div>
     <p>Topics are marked <strong>Pass</strong> at 70% or higher. Take your time: the full quiz is a long journey.</p>
-    <AppButton class="mt-2 me-2" :disabled="!quizAvailable" @click="emit('start')">Begin the quiz</AppButton>
-    <AppButton v-if="resumeAvailable" class="mt-2" variant="secondary" @click="emit('resume')">
+    <AppButton class="mt-2 me-2" :disabled="!quizAvailable || actionsDisabled" @click="emit('start')">Begin the quiz</AppButton>
+    <AppButton v-if="resumeAvailable" class="mt-2" variant="secondary" :disabled="actionsDisabled" @click="emit('resume')">
       Resume saved progress
+    </AppButton>
+    <AppButton
+      v-if="canImportLocalProgress"
+      class="mt-2"
+      variant="secondary"
+      :disabled="actionsDisabled"
+      @click="emit('import-local-progress')"
+    >
+      Save this device’s progress to your account
     </AppButton>
     <p v-if="!quizAvailable" class="alert alert-danger mt-3" role="alert">Quiz unavailable: no questions are available.</p>
   </section>
@@ -34,8 +43,16 @@ defineProps({
   quizAvailable: {
     type: Boolean,
     default: false
+  },
+  canImportLocalProgress: {
+    type: Boolean,
+    default: false
+  },
+  actionsDisabled: {
+    type: Boolean,
+    default: false
   }
 });
 
-const emit = defineEmits(["start", "resume"]);
+const emit = defineEmits(["start", "resume", "import-local-progress"]);
 </script>
