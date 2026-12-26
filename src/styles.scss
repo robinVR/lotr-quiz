@@ -7,8 +7,8 @@ $dark: #1d2b22;
 
 $body-color: $dark;
 $body-bg: #f3efe3;
-$font-family-sans-serif: Arial, sans-serif;
-$font-family-base: $font-family-sans-serif;
+$font-family-serif: Georgia, "Times New Roman", serif;
+$font-family-base: $font-family-serif;
 $headings-font-family: Georgia, "Times New Roman", serif;
 $headings-font-weight: 500;
 
@@ -42,12 +42,12 @@ $table-border-color: $border-color;
 
 $alert-padding-y: .9375rem;
 $alert-padding-x: 1.0625rem;
-$alert-border-width: 0;
+$alert-border-width: 1px;
 $alert-border-radius: .3125rem;
-$success-bg-subtle: $success;
+$success-bg-subtle: #edf4e8;
 $success-text-emphasis: #254832;
 $success-border-subtle: #6b9470;
-$danger-bg-subtle: $danger;
+$danger-bg-subtle: #fff1ed;
 $danger-text-emphasis: #7d3029;
 $danger-border-subtle: #c98578;
 
@@ -65,10 +65,170 @@ body {
   background: $quiz-page-background;
 }
 
+.lotr-theme {
+  --realm-gold: #b89a57;
+  --realm-ink: #24372a;
+  --realm-leaf: #5d7447;
+}
+
+.lotr-theme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(184, 154, 87, .09) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 28%, rgba(52, 91, 67, .08) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 115%, rgba(52, 91, 67, .16), transparent 58%);
+  background-size: 26px 26px, 34px 34px, 100% 100%;
+}
+
+.realm-header h1 {
+  color: var(--realm-ink, $dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .75);
+}
+
+.lotr-theme .realm-header h1 {
+  font-variant: small-caps;
+  letter-spacing: .035em;
+}
+
+.lotr-theme .realm-header {
+  position: relative;
+  padding: .25rem 1rem 1.25rem;
+  border-bottom: 1px solid rgba(184, 154, 87, .48);
+}
+
+.realm-mark {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto .35rem;
+  display: none;
+  place-items: center;
+}
+
+.lotr-theme .realm-mark {
+  display: grid;
+}
+
+.realm-mark::before,
+.realm-mark::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 12px;
+  border: 1px solid var(--realm-gold);
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-35deg);
+  opacity: .75;
+}
+
+.realm-mark::before {
+  left: 3px;
+  top: 26px;
+}
+
+.realm-mark::after {
+  right: 3px;
+  top: 18px;
+  transform: rotate(145deg);
+}
+
+.realm-mark-ring {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--realm-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(184, 154, 87, .12), inset 0 0 0 2px rgba(184, 154, 87, .08);
+}
+
+.lotr-theme .card {
+  border: 1px solid rgba(184, 154, 87, .55);
+  box-shadow: 0 18px 48px rgba(41, 50, 33, .10), inset 0 0 38px rgba(184, 154, 87, .045);
+  position: relative;
+}
+
+.lotr-theme .card::before,
+.lotr-theme .card::after {
+  content: "";
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  opacity: .55;
+}
+
+.lotr-theme .card::before {
+  left: 10px;
+  top: 10px;
+  border-left: 1px solid var(--realm-gold);
+  border-top: 1px solid var(--realm-gold);
+}
+
+.lotr-theme .card::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid var(--realm-gold);
+  border-bottom: 1px solid var(--realm-gold);
+}
+
+.lotr-theme .btn-primary {
+  border-color: #4c6540;
+  background: linear-gradient(180deg, #46613a, #345b43);
+  box-shadow: 0 2px 0 #263a2d;
+}
+
+.lotr-theme .btn-primary:hover {
+  background: linear-gradient(180deg, #536e45, #3d674b);
+  border-color: #3d5941;
+}
+
+.lotr-theme .progress-bar {
+  background: linear-gradient(90deg, #345b43, #9a874f);
+}
+
+.lotr-theme .badge {
+  border-color: rgba(184, 154, 87, .55) !important;
+}
+
 .container {
   max-width: 920px;
 }
 
 .letter-spaced {
   letter-spacing: .2em;
+}
+
+.topic-badge {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border: 1px solid #a68745;
+  border-radius: 50rem;
+  background: linear-gradient(135deg, #f3e5bd, #dfc77f);
+  color: #49391d;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 2px rgba(65, 48, 20, .12);
+}
+
+.question-counter {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.answer-option.answer-correct {
+  background: #edf4e8;
+  border: 2px solid #6b9470;
+  color: #254832;
+  opacity: 1;
+}
+
+.answer-option.answer-wrong {
+  background: #fff1ed;
+  border: 2px solid #c98578;
+  color: #7d3029;
+  opacity: 1;
 }

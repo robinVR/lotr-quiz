@@ -2,8 +2,8 @@
   <section class="text-center mx-auto">
     <h2>Test your knowledge of the legendarium</h2>
     <p class="fs-5">
-      Answer 400 multiple-choice questions across ten themes. You’ll get an explanation after every answer, then see
-      your overall result and a pass/fail score for each topic.
+      Answer 400 moderate-difficulty multiple-choice questions. You’ll get an explanation after every answer, then
+      see your overall result and a pass/fail score for each topic.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-2 my-4" aria-label="Quiz topics">
       <span v-for="theme in themes" :key="theme" class="badge rounded-pill bg-light text-dark border fw-normal">

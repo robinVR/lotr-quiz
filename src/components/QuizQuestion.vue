@@ -1,8 +1,8 @@
 <template>
   <section aria-live="polite">
-    <div class="d-flex justify-content-between align-items-center gap-3 mb-2 small text-body-secondary">
+    <div class="question-counter d-flex justify-content-between align-items-center gap-3 mb-3 text-body-secondary">
       <span>Question {{ currentIndex + 1 }} of {{ totalQuestions }}</span>
-      <span class="text-primary fw-bold">{{ question.theme }}</span>
+      <span class="topic-badge">{{ question.theme }}</span>
     </div>
     <div
       class="progress mb-4"
@@ -19,12 +19,12 @@
       <button
         v-for="option in options"
         :key="option"
-        class="btn fw-normal text-start w-100 border"
+        class="btn answer-option fw-normal text-start w-100"
         :class="{
           'opacity-100': answered,
           'btn-light': !answered || (option !== question.answer && option !== selectedAnswer),
-          'btn-success': answered && option === question.answer,
-          'btn-danger': answered && option === selectedAnswer && option !== question.answer
+          'answer-correct': answered && option === question.answer,
+          'answer-wrong': answered && option === selectedAnswer && option !== question.answer
         }"
         :disabled="answered"
         @click="emit('answer', option)"

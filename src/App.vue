@@ -1,5 +1,5 @@
 <template>
-  <div class="container py-4">
+  <div class="container py-4 realm-page lotr-theme">
     <AppHeader />
 
     <main class="card shadow-lg p-3 p-md-5">
@@ -8,7 +8,7 @@
         :themes="themes"
         :resume-available="resumeAvailable"
         :quiz-available="quizAvailable"
-        @start="startQuiz()"
+        @start="startQuiz"
         @resume="resumeProgress"
       />
 
@@ -42,7 +42,7 @@
         :missed-questions="missedQuestions"
         @toggle-review="toggleReview"
         @retake-failed-themes="retakeFailedThemes"
-        @restart="startQuiz()"
+        @restart="startQuiz"
       />
     </main>
   </div>
@@ -60,6 +60,7 @@ import { questionBank, themes } from "./data/questions.js";
 const passMark = 70;
 const saveKey = "lotrQuizSavedProgress";
 const phase = ref("welcome");
+const quizAvailable = questionBank.length > 0;
 const questions = ref([]);
 const currentIndex = ref(0);
 const correctCount = ref(0);
@@ -72,8 +73,6 @@ const saveStatus = ref("");
 const saveToastTrigger = ref(0);
 const resumeAvailable = ref(false);
 const reviewVisible = ref(false);
-const quizAvailable = questionBank.length > 0;
-
 const currentQuestion = computed(() => questions.value[currentIndex.value]);
 const progressPercent = computed(() => questions.value.length
   ? (currentIndex.value / questions.value.length) * 100
