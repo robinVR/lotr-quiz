@@ -6,7 +6,7 @@
       see your overall result and a pass/fail score for each topic.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-2 my-4" aria-label="Quiz topics">
-      <span v-for="theme in themes" :key="theme" class="badge rounded-pill bg-light text-dark border fw-normal">
+      <span v-for="theme in themes" :key="theme" class="topic-badge">
         {{ theme }}
       </span>
     </div>

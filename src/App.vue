@@ -1,5 +1,5 @@
 <template>
-  <div class="container py-4 realm-page lotr-theme">
+  <div class="container pb-2 realm-page lotr-theme">
     <AppHeader />
     <AccountControls
       :user="authUser"
@@ -10,7 +10,7 @@
       @sign-out="signOut"
     />
 
-    <main class="card shadow-lg p-3 p-md-5">
+    <main class="card shadow-lg p-1 p-md-4">
       <WelcomeScreen
         v-if="phase === 'welcome'"
         :themes="themes"

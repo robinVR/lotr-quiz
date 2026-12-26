@@ -32,7 +32,7 @@ $box-shadow-lg: 0 18px 48px rgba(41, 50, 33, .094);
 
 $progress-height: .4375rem;
 $progress-bg: #ece7da;
-$progress-bar-bg: linear-gradient(90deg, $primary, #69894f);
+$progress-bar-bg: linear-gradient(90deg, $primary, #876f3b);
 $progress-border-radius: 50rem;
 $progress-bar-transition: width .25s ease;
 
@@ -46,10 +46,10 @@ $alert-border-width: 1px;
 $alert-border-radius: .3125rem;
 $success-bg-subtle: #edf4e8;
 $success-text-emphasis: #254832;
-$success-border-subtle: #6b9470;
+$success-border-subtle: #527554;
 $danger-bg-subtle: #fff1ed;
 $danger-text-emphasis: #7d3029;
-$danger-border-subtle: #c98578;
+$danger-border-subtle: #a45245;
 
 $badge-font-size: .77rem;
 $badge-font-weight: 700;
@@ -185,8 +185,34 @@ body {
   border-color: #3d5941;
 }
 
+.lotr-theme .save-progress-button:hover:not(:disabled),
+.lotr-theme .save-progress-button:focus-visible {
+  background-color: #e5f0df;
+  border-color: #6b8758;
+  color: #254832;
+}
+
+.lotr-theme .progress {
+  border: 1px solid #7d8676;
+}
+
+.lotr-theme .btn-secondary {
+  border-color: #6a7169;
+}
+
+.lotr-theme .form-select {
+  border-color: #7d8a80;
+}
+
+.lotr-theme .btn:focus-visible,
+.lotr-theme .form-select:focus-visible {
+  outline: 3px solid $dark;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
 .lotr-theme .progress-bar {
-  background: linear-gradient(90deg, #345b43, #9a874f);
+  background: linear-gradient(90deg, #345b43, #876f3b);
 }
 
 .lotr-theme .badge {
@@ -208,7 +234,7 @@ body {
 .topic-badge {
   display: inline-block;
   padding: .3rem .75rem;
-  border: 1px solid #a68745;
+  border: 1px solid #80622b;
   border-radius: 50rem;
   background: linear-gradient(135deg, #f3e5bd, #dfc77f);
   color: #49391d;
@@ -225,14 +251,18 @@ body {
 
 .answer-option.answer-correct {
   background: #edf4e8;
-  border: 2px solid #6b9470;
+  border: 2px solid #527554;
   color: #254832;
   opacity: 1;
 }
 
 .answer-option.answer-wrong {
   background: #fff1ed;
-  border: 2px solid #c98578;
+  border: 2px solid #a45245;
   color: #7d3029;
   opacity: 1;
+}
+
+.answer-option {
+  border: 1px solid #7d8a80;
 }

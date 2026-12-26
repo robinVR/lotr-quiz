@@ -170,7 +170,7 @@ const themeGroups = [
     facts: [
       ["Who rules Lothlórien with Galadriel?", "Celeborn", "Elrond", "Thranduil", "Círdan", "Celeborn is Galadriel’s husband and co-ruler of Lothlórien."],
       ["What is the name of Galadriel’s ring?", "Nenya", "Narya", "Vilya", "The One Ring", "Galadriel bears Nenya, the Ring of Water, one of the Three Elven Rings."],
-      ["Which Elf bears Narya, the Ring of Fire, during the War of the Ring?", "Gandalf", "Elrond", "Galadriel", "Círdan", "Círdan gives Narya to Gandalf when the wizard arrives in Middle-earth."],
+      ["Who bears Narya, the Ring of Fire, during the War of the Ring?", "Gandalf", "Elrond", "Galadriel", "Círdan", "Círdan gives Narya to Gandalf when the wizard arrives in Middle-earth."],
       ["What is the name of Elrond’s daughter who chooses a mortal life?", "Arwen", "Lúthien", "Idril", "Nimrodel", "Arwen chooses to remain in Middle-earth with Aragorn, accepting the fate of mortal Men."],
       ["What is the name of the western land to which the Elves depart?", "Valinor", "Númenor", "Beleriand", "Aman’s Shore", "Valinor is the Undying Lands in Aman, across the Sea to the west."],
       ["What is the name of the port from which the Elves sail west?", "Mithlond", "Alqualondë", "Pelargir", "Edhellond", "Mithlond, the Grey Havens, is the chief Elven port in Middle-earth."],
