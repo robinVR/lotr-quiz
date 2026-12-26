@@ -25,15 +25,17 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import Toast from "bootstrap/js/dist/toast";
-
-const savedMessage = "Saved quiz progress";
 
 const props = defineProps({
   message: {
     type: String,
     default: ""
+  },
+  savedMessage: {
+    type: String,
+    default: "Saved quiz progress"
   },
   toastTrigger: {
     type: Number,
@@ -43,6 +45,7 @@ const props = defineProps({
 
 const toastElement = ref(null);
 let toast;
+const savedMessage = computed(() => props.savedMessage);
 
 onMounted(() => {
   toast = new Toast(toastElement.value, {

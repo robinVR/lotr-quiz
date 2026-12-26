@@ -1,6 +1,14 @@
 <template>
   <div class="container py-4 realm-page lotr-theme">
     <AppHeader />
+    <AccountControls
+      :user="authUser"
+      :configured="firebaseConfigured"
+      :busy="accountBusy"
+      :locked="phase === 'quiz'"
+      @sign-in="signIn"
+      @sign-out="signOut"
+    />
 
     <main class="card shadow-lg p-3 p-md-5">
       <WelcomeScreen
@@ -8,11 +16,18 @@
         :themes="themes"
         :resume-available="resumeAvailable"
         :quiz-available="quizAvailable"
+        :can-import-local-progress="canImportLocalProgress"
+        :actions-disabled="accountBusy"
         @start="startQuiz"
         @resume="resumeProgress"
+        @import-local-progress="importLocalProgress"
       />
 
-      <SaveStatus :message="saveStatus" :toast-trigger="saveToastTrigger" />
+      <SaveStatus
+        :message="saveStatus"
+        :saved-message="progressSavedMessage"
+        :toast-trigger="saveToastTrigger"
+      />
 
       <QuizQuestion
         v-if="phase === 'quiz'"
@@ -50,12 +65,24 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import AccountControls from "./components/AccountControls.vue";
 import AppHeader from "./components/AppHeader.vue";
 import QuizQuestion from "./components/QuizQuestion.vue";
 import QuizResults from "./components/QuizResults.vue";
 import SaveStatus from "./components/SaveStatus.vue";
 import WelcomeScreen from "./components/WelcomeScreen.vue";
 import { questionBank, themes } from "./data/questions.js";
+import {
+  deleteCloudProgress,
+  firebaseConfigured,
+  loadCloudProgress,
+  observeAuthState,
+  saveCloudProgress,
+  saveCloudProgressIfMissing,
+  signInWithGoogle,
+  signOutUser
+} from "./firebase.js";
+import { isValidSavedProgress, localProgressKey } from "./progress.js";
 
 const passMark = 70;
 const saveKey = "lotrQuizSavedProgress";
@@ -72,6 +99,15 @@ const selectedAnswer = ref(null);
 const saveStatus = ref("");
 const saveToastTrigger = ref(0);
 const resumeAvailable = ref(false);
+const canImportLocalProgress = ref(false);
+const authUser = ref(null);
+const authLoading = ref(firebaseConfigured);
+const authActionBusy = ref(false);
+const authInitialized = ref(false);
+const accountBusy = computed(() => authLoading.value || authActionBusy.value);
+const progressSavedMessage = computed(() => authUser.value
+  ? "Saved to your Google account"
+  : "Saved on this device");
 const reviewVisible = ref(false);
 const currentQuestion = computed(() => questions.value[currentIndex.value]);
 const progressPercent = computed(() => questions.value.length
@@ -93,9 +129,35 @@ const themeResults = computed(() => Object.entries(topicScores.value)
 const failedThemes = computed(() => themeResults.value
   .filter(result => !result.passed)
   .map(result => result.name));
+let unsubscribeAuth;
+let authChangeId = 0;
+let cloudOperationQueue = Promise.resolve();
 
 function emptyThemeScores() {
   return Object.fromEntries(themes.map(theme => [theme, { correct: 0, total: 0 }]));
+}
+
+function activeProgressKey(user = authUser.value) {
+  return localProgressKey(saveKey, user);
+}
+
+function enqueueCloudOperation(operation) {
+  const queuedOperation = cloudOperationQueue.then(operation);
+  cloudOperationQueue = queuedOperation.then(() => undefined, () => undefined);
+  return queuedOperation;
+}
+
+function resetActiveQuiz() {
+  phase.value = "welcome";
+  questions.value = [];
+  currentIndex.value = 0;
+  correctCount.value = 0;
+  topicScores.value = emptyThemeScores();
+  missedQuestions.value = [];
+  answered.value = false;
+  currentOptions.value = [];
+  selectedAnswer.value = null;
+  reviewVisible.value = false;
 }
 
 function shuffle(items) {
@@ -112,43 +174,27 @@ function setSaveStatus(message) {
 }
 
 function clearSavedProgress() {
+  const user = authUser.value;
   try {
-    window.localStorage.removeItem(saveKey);
+    window.localStorage.removeItem(activeProgressKey(user));
   } catch (error) {
     setSaveStatus("Could not clear saved progress in this browser.");
     console.error("Could not clear saved quiz progress.", error);
   }
+  if (user) {
+    void enqueueCloudOperation(() => deleteCloudProgress(user)).catch(error => {
+      setSaveStatus("Could not clear saved progress from your Google account.");
+      console.error("Could not clear cloud quiz progress.", error);
+    });
+  }
 }
 
-function isValidSavedProgress(saved) {
-  if (!saved || saved.version !== 1 || !Array.isArray(saved.questions) || !saved.questions.length) return false;
-  const savedQuestions = saved.questions.map(prompt => questionBank.find(question => question.prompt === prompt));
-  if (savedQuestions.some(question => !question)) return false;
-  if (!Number.isInteger(saved.currentIndex) || saved.currentIndex < 0 || saved.currentIndex >= savedQuestions.length) return false;
-  if (typeof saved.answered !== "boolean" || !Number.isInteger(saved.correctCount) ||
-      saved.correctCount < 0 || saved.correctCount > saved.currentIndex + Number(saved.answered)) return false;
-  if (!Array.isArray(saved.currentOptions) || !saved.topicScores || !Array.isArray(saved.missedQuestions)) return false;
-  const currentQuestionAtSave = savedQuestions[saved.currentIndex];
-  if (saved.currentOptions.length !== 4 || new Set(saved.currentOptions).size !== 4 ||
-      saved.currentOptions.some(option => ![currentQuestionAtSave.answer, ...currentQuestionAtSave.wrong].includes(option))) return false;
-  if (saved.answered ? !saved.currentOptions.includes(saved.selectedAnswer) : saved.selectedAnswer !== null) return false;
-  if (!themes.every(theme => {
-    const score = saved.topicScores[theme];
-    return score && Number.isInteger(score.correct) && Number.isInteger(score.total) &&
-      score.correct >= 0 && score.correct <= score.total &&
-      score.total === savedQuestions.filter(question => question.theme === theme).length;
-  })) return false;
-  return saved.missedQuestions.every(missed =>
-    savedQuestions.some(question => question.prompt === missed.prompt) && typeof missed.selected === "string"
-  );
-}
-
-function readSavedProgress() {
+function readSavedProgress(user = authUser.value) {
   try {
-    const raw = window.localStorage.getItem(saveKey);
+    const raw = window.localStorage.getItem(activeProgressKey(user));
     if (!raw) return null;
     const saved = JSON.parse(raw);
-    if (!isValidSavedProgress(saved)) {
+    if (!isValidSavedProgress(saved, questionBank, themes)) {
       setSaveStatus("Saved progress could not be loaded. Start a new quiz to continue.");
       return null;
     }
@@ -160,31 +206,54 @@ function readSavedProgress() {
   }
 }
 
-function saveProgress({ showStatus = true } = {}) {
+function cacheSavedProgress(saved, user) {
   try {
-    window.localStorage.setItem(saveKey, JSON.stringify({
-      version: 1,
-      questions: questions.value.map(question => question.prompt),
-      currentIndex: currentIndex.value,
-      correctCount: correctCount.value,
-      topicScores: topicScores.value,
-      missedQuestions: missedQuestions.value.map(({ prompt, selected }) => ({ prompt, selected })),
-      answered: answered.value,
-      currentOptions: currentOptions.value,
-      selectedAnswer: selectedAnswer.value
-    }));
-    if (showStatus) {
-      setSaveStatus("Saved quiz progress");
-      saveToastTrigger.value++;
-    }
+    window.localStorage.setItem(activeProgressKey(user), JSON.stringify(saved));
+    return true;
   } catch (error) {
-    if (showStatus) setSaveStatus("Could not save progress in this browser. Check your browser’s storage settings.");
-    console.error("Could not save quiz progress.", error);
+    setSaveStatus("Could not save a device backup. Check your browser’s storage settings.");
+    console.error("Could not save quiz progress locally.", error);
+    return false;
+  }
+}
+
+async function saveProgress({ showStatus = true, cloud = true } = {}) {
+  const user = authUser.value;
+  const saved = {
+    version: 1,
+    questions: questions.value.map(question => question.prompt),
+    currentIndex: currentIndex.value,
+    correctCount: correctCount.value,
+    topicScores: topicScores.value,
+    missedQuestions: missedQuestions.value.map(({ prompt, selected }) => ({ prompt, selected })),
+    answered: answered.value,
+    currentOptions: currentOptions.value,
+    selectedAnswer: selectedAnswer.value
+  };
+  const localSaved = cacheSavedProgress(saved, user);
+
+  if (user && cloud) {
+    try {
+      await enqueueCloudOperation(() => saveCloudProgress(user, saved));
+    } catch (error) {
+      setSaveStatus(localSaved
+        ? "Progress is saved on this device, but could not sync to your Google account."
+        : "Could not save progress on this device or sync it to your Google account.");
+      console.error("Could not sync quiz progress to Firebase.", error);
+      return;
+    }
+  }
+
+  if (showStatus && (localSaved || user && cloud)) {
+    setSaveStatus(progressSavedMessage.value);
+    saveToastTrigger.value++;
+  } else if (showStatus && !localSaved) {
+    setSaveStatus("Could not save progress in this browser. Check your browser’s storage settings.");
   }
 }
 
 function saveProgressOnPageHide() {
-  if (phase.value === "quiz") saveProgress({ showStatus: false });
+  if (phase.value === "quiz") void saveProgress({ showStatus: false, cloud: false });
 }
 
 function startQuiz(questionSet = questionBank) {
@@ -202,6 +271,7 @@ function startQuiz(questionSet = questionBank) {
   currentOptions.value = shuffle([questions.value[0].answer, ...questions.value[0].wrong]);
   reviewVisible.value = false;
   phase.value = "quiz";
+  void saveProgress({ showStatus: false });
 }
 
 function submitAnswer(selected) {
@@ -213,6 +283,7 @@ function submitAnswer(selected) {
   correctCount.value += Number(isCorrect);
   if (!isCorrect) missedQuestions.value.push({ ...question, selected });
   answered.value = true;
+  void saveProgress({ showStatus: false });
 }
 
 function nextQuestion() {
@@ -225,6 +296,7 @@ function nextQuestion() {
   answered.value = false;
   selectedAnswer.value = null;
   currentOptions.value = shuffle([currentQuestion.value.answer, ...currentQuestion.value.wrong]);
+  void saveProgress({ showStatus: false });
 }
 
 function resumeProgress() {
@@ -260,12 +332,130 @@ function retakeFailedThemes() {
   startQuiz(failedQuestions);
 }
 
+async function refreshAccountProgress(user) {
+  const requestId = ++authChangeId;
+  const previousUserId = authUser.value?.uid ?? null;
+  const nextUserId = user?.uid ?? null;
+  if (authInitialized.value && previousUserId !== nextUserId) resetActiveQuiz();
+  authUser.value = user;
+  authInitialized.value = true;
+  canImportLocalProgress.value = false;
+  saveStatus.value = "";
+
+  if (!user) {
+    authLoading.value = false;
+    resumeAvailable.value = Boolean(readSavedProgress(null));
+    return;
+  }
+
+  authLoading.value = true;
+  try {
+    await cloudOperationQueue;
+    const cloudSaved = await loadCloudProgress(user);
+    if (requestId !== authChangeId) return;
+
+    if (cloudSaved !== null) {
+      if (!isValidSavedProgress(cloudSaved, questionBank, themes)) {
+        throw new Error("The progress saved to this Google account is invalid.");
+      }
+      cacheSavedProgress(cloudSaved, user);
+      resumeAvailable.value = true;
+      return;
+    }
+
+    const accountSaved = readSavedProgress(user);
+    if (accountSaved) {
+      const saved = await enqueueCloudOperation(() => saveCloudProgressIfMissing(user, accountSaved));
+      if (requestId !== authChangeId) return;
+      if (!isValidSavedProgress(saved, questionBank, themes)) {
+        throw new Error("The progress saved to this device is invalid.");
+      }
+      cacheSavedProgress(saved, user);
+      resumeAvailable.value = true;
+      return;
+    }
+
+    resumeAvailable.value = false;
+    canImportLocalProgress.value = Boolean(readSavedProgress(null));
+  } catch (error) {
+    if (requestId !== authChangeId) return;
+    setSaveStatus("Could not load progress from your Google account. Check your connection and try again.");
+    resumeAvailable.value = Boolean(readSavedProgress(user));
+    console.error("Could not load saved quiz progress from Firebase.", error);
+  } finally {
+    if (requestId === authChangeId) authLoading.value = false;
+  }
+}
+
+async function importLocalProgress() {
+  const user = authUser.value;
+  const localSaved = readSavedProgress(null);
+  if (!user || !localSaved || !canImportLocalProgress.value) return;
+
+  authActionBusy.value = true;
+  try {
+    const saved = await enqueueCloudOperation(() => saveCloudProgressIfMissing(user, localSaved));
+    if (!isValidSavedProgress(saved, questionBank, themes)) {
+      throw new Error("The progress saved to your Google account is invalid.");
+    }
+    cacheSavedProgress(saved, user);
+    resumeAvailable.value = true;
+    canImportLocalProgress.value = false;
+    setSaveStatus(progressSavedMessage.value);
+    saveToastTrigger.value++;
+  } catch (error) {
+    setSaveStatus("Could not save this device’s progress to your Google account.");
+    console.error("Could not import local quiz progress to Firebase.", error);
+  } finally {
+    authActionBusy.value = false;
+  }
+}
+
+async function signIn() {
+  authActionBusy.value = true;
+  try {
+    await signInWithGoogle();
+  } catch (error) {
+    setSaveStatus("Google sign-in failed. Check Firebase Authentication and authorized domains.");
+    console.error("Could not sign in with Google.", error);
+  } finally {
+    authActionBusy.value = false;
+  }
+}
+
+async function signOut() {
+  authActionBusy.value = true;
+  try {
+    await cloudOperationQueue;
+    await signOutUser();
+  } catch (error) {
+    setSaveStatus("Could not sign out of your Google account.");
+    console.error("Could not sign out of Firebase.", error);
+  } finally {
+    authActionBusy.value = false;
+  }
+}
+
 onMounted(() => {
-  resumeAvailable.value = Boolean(readSavedProgress());
+  resumeAvailable.value = Boolean(readSavedProgress(null));
+  if (firebaseConfigured) {
+    unsubscribeAuth = observeAuthState(
+      user => { void refreshAccountProgress(user); },
+      error => {
+        authInitialized.value = true;
+        authLoading.value = false;
+        setSaveStatus("Could not check your Google sign-in status.");
+        console.error("Could not observe Firebase authentication state.", error);
+      }
+    );
+  } else {
+    authLoading.value = false;
+  }
   window.addEventListener("pagehide", saveProgressOnPageHide);
 });
 
 onBeforeUnmount(() => {
+  unsubscribeAuth?.();
   window.removeEventListener("pagehide", saveProgressOnPageHide);
 });
 </script>
