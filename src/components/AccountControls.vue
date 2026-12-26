@@ -28,10 +28,22 @@
 
 <script setup>
 defineProps({
-  user: { type: Object, default: null },
-  configured: { type: Boolean, default: false },
-  busy: { type: Boolean, default: false },
-  locked: { type: Boolean, default: false }
+  user: {
+    type: Object,
+    default: null
+  },
+  configured: {
+    type: Boolean,
+    default: false
+  },
+  busy: {
+    type: Boolean,
+    default: false
+  },
+  locked: {
+    type: Boolean,
+    default: false
+  }
 });
 
 const emit = defineEmits(["sign-in", "sign-out"]);

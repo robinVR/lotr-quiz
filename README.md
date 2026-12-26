@@ -33,10 +33,14 @@ The GitHub Actions workflow builds and tests the project on pushes and pull requ
 - Overall percentage and theme-by-theme scores, with a 70% pass mark
 - Missed-question review and retakes for themes below the pass mark
 - Save progress in the browser manually or when closing the tab, and resume later
-- Sign in with Google to sync progress across devices using Firebase
+- Sign in with Google to sync quiz progress using Firebase
 - Responsive layout and keyboard-accessible answer buttons
 
-Signed-out progress stays in the current browser. Signed-in progress syncs to Firestore and is backed up in browser storage scoped to that account.
+Signed-out progress stays in the current browser. When signed in, progress is synced to the Google account and backed up in browser storage scoped to that account.
 
-Set the Firebase web app values from `.env.example` in an ignored `.env.local` for local development. Enable Google sign-in in Firebase Authentication, authorize your local and deployed domains, create Firestore, and publish the rules in `firestore.rules`. For GitHub Pages, add the four `VITE_FIREBASE_*` values as repository Actions secrets.
+## Firebase setup
+
+Configure the Firebase web app values in `.env.local` for local development. Enable Google under Firebase **Authentication → Sign-in method**, authorize your site domains, create a Cloud Firestore database, and publish the rules from [`firestore.rules`](./firestore.rules).
+
+For GitHub Pages, add `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` as repository Actions variables. Existing signed-out progress can be imported from the home screen after signing in.
 Test.

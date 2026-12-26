@@ -10,17 +10,17 @@ export function isValidSavedProgress(saved, questionBank, themes) {
   if (typeof saved.answered !== "boolean" || !Number.isInteger(saved.correctCount) ||
       saved.correctCount < 0 || saved.correctCount > saved.currentIndex + Number(saved.answered)) return false;
   if (!Array.isArray(saved.currentOptions) || !saved.topicScores || !Array.isArray(saved.missedQuestions)) return false;
-  const question = savedQuestions[saved.currentIndex];
+  const currentQuestion = savedQuestions[saved.currentIndex];
   if (saved.currentOptions.length !== 4 || new Set(saved.currentOptions).size !== 4 ||
-      saved.currentOptions.some(option => ![question.answer, ...question.wrong].includes(option))) return false;
+      saved.currentOptions.some(option => ![currentQuestion.answer, ...currentQuestion.wrong].includes(option))) return false;
   if (saved.answered ? !saved.currentOptions.includes(saved.selectedAnswer) : saved.selectedAnswer !== null) return false;
   if (!themes.every(theme => {
     const score = saved.topicScores[theme];
     return score && Number.isInteger(score.correct) && Number.isInteger(score.total) &&
       score.correct >= 0 && score.correct <= score.total &&
-      score.total === savedQuestions.filter(item => item.theme === theme).length;
+      score.total === savedQuestions.filter(question => question.theme === theme).length;
   })) return false;
   return saved.missedQuestions.every(missed =>
-    savedQuestions.some(item => item.prompt === missed.prompt) && typeof missed.selected === "string"
+    savedQuestions.some(question => question.prompt === missed.prompt) && typeof missed.selected === "string"
   );
 }

@@ -334,9 +334,9 @@ function retakeFailedThemes() {
 
 async function refreshAccountProgress(user) {
   const requestId = ++authChangeId;
-  const oldUid = authUser.value?.uid ?? null;
-  const newUid = user?.uid ?? null;
-  if (authInitialized.value && oldUid !== newUid) resetActiveQuiz();
+  const previousUserId = authUser.value?.uid ?? null;
+  const nextUserId = user?.uid ?? null;
+  if (authInitialized.value && previousUserId !== nextUserId) resetActiveQuiz();
   authUser.value = user;
   authInitialized.value = true;
   canImportLocalProgress.value = false;

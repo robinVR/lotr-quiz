@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { isValidSavedProgress, localProgressKey } from "./progress.js";
 
-const bank = [{
+const questionBank = [{
   prompt: "Question",
   answer: "Correct",
   wrong: ["Wrong one", "Wrong two", "Wrong three"],
   theme: "Lore"
 }];
 const themes = ["Lore"];
-const saved = {
+const savedProgress = {
   version: 1,
   questions: ["Question"],
   currentIndex: 0,
@@ -22,18 +22,18 @@ const saved = {
 };
 
 test("validates quiz progress before resuming", () => {
-  assert.equal(isValidSavedProgress(saved, bank, themes), true);
+  assert.equal(isValidSavedProgress(savedProgress, questionBank, themes), true);
   assert.equal(isValidSavedProgress({
-    ...saved,
+    ...savedProgress,
     currentOptions: ["Correct", "Wrong one", "Wrong one", "Wrong three"]
-  }, bank, themes), false);
+  }, questionBank, themes), false);
 });
 
-test("separates local progress keys by signed-in user", () => {
+test("keeps local progress separate for signed-in users", () => {
   assert.equal(localProgressKey("quiz-progress", null), "quiz-progress");
-  assert.equal(localProgressKey("quiz-progress", { uid: "a" }), "quiz-progress:a");
+  assert.equal(localProgressKey("quiz-progress", { uid: "user-a" }), "quiz-progress:user-a");
   assert.notEqual(
-    localProgressKey("quiz-progress", { uid: "a" }),
-    localProgressKey("quiz-progress", { uid: "b" })
+    localProgressKey("quiz-progress", { uid: "user-a" }),
+    localProgressKey("quiz-progress", { uid: "user-b" })
   );
 });

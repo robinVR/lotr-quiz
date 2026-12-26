@@ -10,20 +10,20 @@ import {
   setDoc
 } from "firebase/firestore/lite";
 
-const config = {
+const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-export const firebaseConfigured = Object.values(config).every(value =>
+export const firebaseConfigured = Object.values(firebaseConfig).every(value =>
   typeof value === "string" && value.trim() && !value.startsWith("your-")
 );
 
-const app = firebaseConfigured ? initializeApp(config) : null;
-const auth = app ? getAuth(app) : null;
-const database = app ? getFirestore(app) : null;
+const firebaseApp = firebaseConfigured ? initializeApp(firebaseConfig) : null;
+const auth = firebaseApp ? getAuth(firebaseApp) : null;
+const database = firebaseApp ? getFirestore(firebaseApp) : null;
 
 function progressDocument(user) {
   if (!database) throw new Error("Firebase is not configured.");
@@ -51,7 +51,10 @@ export async function loadCloudProgress(user) {
 }
 
 export function saveCloudProgress(user, progress) {
-  return setDoc(progressDocument(user), { progress, updatedAt: serverTimestamp() });
+  return setDoc(progressDocument(user), {
+    progress,
+    updatedAt: serverTimestamp()
+  });
 }
 
 export async function saveCloudProgressIfMissing(user, progress) {
@@ -59,7 +62,10 @@ export async function saveCloudProgressIfMissing(user, progress) {
   return runTransaction(database, async transaction => {
     const snapshot = await transaction.get(reference);
     if (snapshot.exists()) return snapshot.data().progress ?? null;
-    transaction.set(reference, { progress, updatedAt: serverTimestamp() });
+    transaction.set(reference, {
+      progress,
+      updatedAt: serverTimestamp()
+    });
     return progress;
   });
 }
