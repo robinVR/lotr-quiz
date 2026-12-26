@@ -35,12 +35,12 @@ export function observeAuthState(onUser, onError) {
   return onAuthStateChanged(auth, onUser, onError);
 }
 
-export async function signInWithGoogle() {
+export function signInWithGoogle() {
   if (!auth) throw new Error("Firebase is not configured.");
   return signInWithPopup(auth, new GoogleAuthProvider());
 }
 
-export async function signOutUser() {
+export function signOutUser() {
   if (!auth) throw new Error("Firebase is not configured.");
   return signOut(auth);
 }
@@ -50,8 +50,8 @@ export async function loadCloudProgress(user) {
   return snapshot.exists() ? snapshot.data().progress ?? null : null;
 }
 
-export async function saveCloudProgress(user, progress) {
-  await setDoc(progressDocument(user), {
+export function saveCloudProgress(user, progress) {
+  return setDoc(progressDocument(user), {
     progress,
     updatedAt: serverTimestamp()
   });
@@ -70,6 +70,6 @@ export async function saveCloudProgressIfMissing(user, progress) {
   });
 }
 
-export async function deleteCloudProgress(user) {
-  await deleteDoc(progressDocument(user));
+export function deleteCloudProgress(user) {
+  return deleteDoc(progressDocument(user));
 }

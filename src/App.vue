@@ -5,6 +5,7 @@
       :user="authUser"
       :configured="firebaseConfigured"
       :busy="accountBusy"
+      :locked="phase === 'quiz'"
       @sign-in="signIn"
       @sign-out="signOut"
     />
@@ -71,7 +72,6 @@ import QuizResults from "./components/QuizResults.vue";
 import SaveStatus from "./components/SaveStatus.vue";
 import WelcomeScreen from "./components/WelcomeScreen.vue";
 import { questionBank, themes } from "./data/questions.js";
-import { isValidSavedProgress, localProgressKey } from "./progress.js";
 import {
   deleteCloudProgress,
   firebaseConfigured,
@@ -82,6 +82,7 @@ import {
   signInWithGoogle,
   signOutUser
 } from "./firebase.js";
+import { isValidSavedProgress, localProgressKey } from "./progress.js";
 
 const passMark = 70;
 const saveKey = "lotrQuizSavedProgress";
@@ -136,6 +137,16 @@ function emptyThemeScores() {
   return Object.fromEntries(themes.map(theme => [theme, { correct: 0, total: 0 }]));
 }
 
+function activeProgressKey(user = authUser.value) {
+  return localProgressKey(saveKey, user);
+}
+
+function enqueueCloudOperation(operation) {
+  const queuedOperation = cloudOperationQueue.then(operation);
+  cloudOperationQueue = queuedOperation.then(() => undefined, () => undefined);
+  return queuedOperation;
+}
+
 function resetActiveQuiz() {
   phase.value = "welcome";
   questions.value = [];
@@ -147,19 +158,6 @@ function resetActiveQuiz() {
   currentOptions.value = [];
   selectedAnswer.value = null;
   reviewVisible.value = false;
-}
-
-function activeProgressKey(user = authUser.value) {
-  return localProgressKey(saveKey, user);
-}
-
-function enqueueCloudOperation(operation) {
-  const queuedOperation = cloudOperationQueue.then(operation);
-  cloudOperationQueue = queuedOperation.then(
-    () => undefined,
-    () => undefined
-  );
-  return queuedOperation;
 }
 
 function shuffle(items) {
@@ -418,7 +416,7 @@ async function signIn() {
   try {
     await signInWithGoogle();
   } catch (error) {
-    setSaveStatus("Google sign-in failed. Check the Firebase Authentication setup and try again.");
+    setSaveStatus("Google sign-in failed. Check Firebase Authentication and authorized domains.");
     console.error("Could not sign in with Google.", error);
   } finally {
     authActionBusy.value = false;

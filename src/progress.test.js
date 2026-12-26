@@ -23,10 +23,13 @@ const savedProgress = {
 
 test("validates quiz progress before resuming", () => {
   assert.equal(isValidSavedProgress(savedProgress, questionBank, themes), true);
-  assert.equal(isValidSavedProgress({ ...savedProgress, currentOptions: ["Correct", "Wrong one", "Wrong one", "Wrong three"] }, questionBank, themes), false);
+  assert.equal(isValidSavedProgress({
+    ...savedProgress,
+    currentOptions: ["Correct", "Wrong one", "Wrong one", "Wrong three"]
+  }, questionBank, themes), false);
 });
 
-test("keeps local progress keys separate for each signed-in user", () => {
+test("keeps local progress separate for signed-in users", () => {
   assert.equal(localProgressKey("quiz-progress", null), "quiz-progress");
   assert.equal(localProgressKey("quiz-progress", { uid: "user-a" }), "quiz-progress:user-a");
   assert.notEqual(
