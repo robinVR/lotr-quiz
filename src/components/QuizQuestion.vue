@@ -37,7 +37,7 @@
       {{ question.explanation }}
     </div>
     <div class="d-grid d-sm-flex justify-content-sm-between gap-2 mt-4">
-      <AppButton variant="secondary" @click="emit('save')">
+      <AppButton class="save-progress-button" variant="secondary" @click="emit('save')">
         <svg
           class="me-2"
           width="16"

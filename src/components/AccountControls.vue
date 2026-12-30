@@ -4,8 +4,8 @@
       <span class="small text-body-secondary">
         Signed in as <strong>{{ user.displayName || user.email }}</strong>
       </span>
-      <button class="btn btn-sm btn-outline-primary" :disabled="busy || locked" @click="emit('sign-out')">
-        {{ busy ? "Please wait…" : locked ? "Finish quiz to change account" : "Sign out" }}
+      <button class="btn btn-sm btn-outline-primary" :disabled="busy" @click="emit('sign-out')">
+        {{ busy ? "Please wait…" : "Sign out of Google" }}
       </button>
     </template>
     <template v-else>

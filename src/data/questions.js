@@ -75,7 +75,7 @@ const themeGroups = [
       ["What is Aragorn’s royal name after his coronation?", "Elessar", "Thorongil", "Estel", "Isildur", "Aragorn takes the name Elessar when he becomes king."],
       ["Who gives Aragorn the banner that identifies him as Isildur’s heir?", "Halbarad", "Éomer", "Faramir", "Glorfindel", "Halbarad brings Aragorn the standard made by Arwen."],
       ["Which two hobbits are captured by Saruman’s Orcs after Boromir falls?", "Merry and Pippin", "Frodo and Sam", "Merry and Sam", "Frodo and Pippin", "Merry and Pippin are carried off by the Uruk-hai toward Isengard."],
-      ["What does Merry’s sword from the Barrow-downs help him do at the Pelennor Fields?", "Wound the Witch-king", "Break the Black Gate", "Defeat Shelob", "Destroy the One Ring", "Merry’s blade breaks the spell protecting the Witch-king, allowing Éowyn to strike him."],
+      ["What type of sword does Merry weld?", "Barrow downs blade", "Barrow-graves blade", "The Goblin slayer", "A Mythril sword", "Gifted by Tom Bombadil after the encounter with the Darrow down wights"],
       ["What is the name of the horse Éomer lends to Legolas?", "Arod", "Hasufel", "Snowmane", "Shadowfax", "Éomer lends Arod to Legolas and Hasufel to Aragorn."],
       ["What is the name of the pony the hobbits keep after leaving Bree?", "Bill", "Hasufel", "Brego", "Fatty", "Bill the pony is bought in Bree and later follows the Company to the gates of Moria."],
       ["Who gives the Fellowship elven-ropes in Lothlórien?", "The Galadhrim", "The Rohirrim", "The Dúnedain", "The Ents", "The Galadhrim give the Company elven-ropes among their travelling supplies."],
@@ -86,7 +86,7 @@ const themeGroups = [
       ["What is Sam’s reaction when Frodo tries to leave the Fellowship alone by boat?", "He follows Frodo into the river", "He returns to Rivendell", "He joins Aragorn’s pursuit", "He takes the Ring from Frodo", "Sam refuses to be left behind and wades into the Anduin after Frodo."],
       ["What is the name of the pass the Company tries before entering Moria?", "The Redhorn Pass", "Cirith Ungol", "The Gap of Rohan", "The Paths of the Dead", "The Company tries the Redhorn Pass over Caradhras before turning back."],
       ["What Elvish word opens the West-gate of Moria?", "Mellon", "Namarie", "Aiya", "Elen síla", "The password on Moria’s West-gate is mellon, the Elvish word for friend."],
-      ["What attacks the Fellowship at the western pool outside Moria?", "The Watcher in the Water", "A Balrog", "A cave-troll", "A brood of Shelob", "The Watcher in the Water seizes Frodo and blocks the Company’s retreat."]
+      ["What attacks the Fellowship at the  Doors of Durin (the West-gate) of Moria?", "The Watcher in the Water", "A Balrog", "A cave-troll", "A brood of Shelob", "The Watcher in the Water seizes Frodo and blocks the Company’s retreat."]
     ]
   },
   {
@@ -158,7 +158,7 @@ const themeGroups = [
       ["What is the name of the main entrance into Mordor guarded by the Towers of the Teeth?", "The Black Gate", "The Morannon Bridge", "The Red Gate", "The Gate of Minas Morgul", "The Black Gate, or Morannon, is the guarded northern entrance to Mordor."],
       ["What is the name of Sauron’s emissary who speaks with the captains of the West?", "The Mouth of Sauron", "The Witch-king", "Gríma Wormtongue", "The Lieutenant of Barad-dûr", "The Mouth of Sauron is a Black Númenórean and the Dark Lord’s ambassador."],
       ["What is the name of the plain before the Black Gate?", "Dagorlad", "Núrnen", "Gorgoroth", "Lithlad", "Dagorlad, the Battle Plain, lies before the Morannon at Mordor’s northern border."],
-      ["What is the name of the marshes where Frodo and Sam see dead faces in the water?", "The Dead Marshes", "The Nindalf", "The Brown Lands", "The Withered Heath", "The Dead Marshes lie between the Emyn Muil and the Black Gate."],
+      ["What marshland do Frodo and Sam cross after leaving the Emyn Muil?", "The Dead Marshes", "The Midgewater Marshes", "Nindalf (Wetwang)", "The Long Marshes", "The Dead Marshes lie between the Emyn Muil and the Black Gate."],
       ["What is the name of Saurman's bird spies?", "Craban", "Crebain", "Black ravens", "Wargs", "The flock of crow like birds are called Crebain, identfied by Aragorn."],
       ["What is the name of Sauron’s volcanic mountain?", "Mount Doom", "Mindolluin", "Orodruin’s twin", "Thangorodrim", "Mount Doom, also called Orodruin, is the volcano where the One Ring was made and destroyed."],
       ["What are the Orcs called who serve Saruman at Isengard?", "Uruk-hai", "Mûmakil", "Olog-hai", "Easterlings", "Saruman breeds and commands Uruk-hai, larger Orcs able to march in daylight."]
@@ -170,7 +170,7 @@ const themeGroups = [
     facts: [
       ["Who rules Lothlórien with Galadriel?", "Celeborn", "Elrond", "Thranduil", "Círdan", "Celeborn is Galadriel’s husband and co-ruler of Lothlórien."],
       ["What is the name of Galadriel’s ring?", "Nenya", "Narya", "Vilya", "The One Ring", "Galadriel bears Nenya, the Ring of Water, one of the Three Elven Rings."],
-      ["Which Elf bears Narya, the Ring of Fire, during the War of the Ring?", "Gandalf", "Elrond", "Galadriel", "Círdan", "Círdan gives Narya to Gandalf when the wizard arrives in Middle-earth."],
+      ["Who bears Narya, the Ring of Fire, during the War of the Ring?", "Gandalf", "Elrond", "Galadriel", "Círdan", "Círdan gives Narya to Gandalf when the wizard arrives in Middle-earth."],
       ["What is the name of Elrond’s daughter who chooses a mortal life?", "Arwen", "Lúthien", "Idril", "Nimrodel", "Arwen chooses to remain in Middle-earth with Aragorn, accepting the fate of mortal Men."],
       ["What is the name of the western land to which the Elves depart?", "Valinor", "Númenor", "Beleriand", "Aman’s Shore", "Valinor is the Undying Lands in Aman, across the Sea to the west."],
       ["What is the name of the port from which the Elves sail west?", "Mithlond", "Alqualondë", "Pelargir", "Edhellond", "Mithlond, the Grey Havens, is the chief Elven port in Middle-earth."],
@@ -355,7 +355,7 @@ const additionalFactsByTheme = {
     ["Which Orc from Mordor argues with Uglúk over the captured hobbits?", "Grishnákh", "Shagrat", "Gorbag", "Gothmog", "Grishnákh is an Orc from Mordor who clashes with Uglúk’s company."],
     ["Which southern people ride giant elephants called mûmakil?", "The Haradrim", "The Rohirrim", "The Drúedain", "The Lossoth", "The Haradrim bring mûmakil, also called oliphaunts, to the war."],
     ["What is the name used by Hobbits for a mûmak?", "Oliphaunt", "Mearas", "Warg", "Olog", "The Hobbits call the great beasts of Harad oliphaunts."],
-    ["What is the common tongue used among Orcs of Mordor called?", "The Black Speech", "Sindarin", "Khuzdul", "Westron", "The Black Speech is Sauron’s language and is used among his servants."],
+    ["Which language was created by Sauron as the official tongue of Mordor?", "The Black Speech", "Sindarin", "Khuzdul", "Westron", "The Black Speech is Sauron’s language and is used among his servants."],
     ["Which land lies east of Mordor and is home to the Easterlings?", "Rhûn", "Harad", "Bree-land", "Eriador", "Rhûn is the vast eastern region from which many Easterlings come."],
     ["What mounts do the Nazgûl use after their horses are swept away at the Ford?", "Fell beasts", "Mûmakil", "Wargs", "Mearas", "The Nazgûl later ride fell beasts, winged creatures from Mordor."],
     ["What are the great beasts used by Sauron’s armies called?", "Trolls", "Ents", "Mearas", "Mallorn", "Trolls fight in Sauron’s armies, including at the Black Gate."],
@@ -397,7 +397,7 @@ const additionalFactsByTheme = {
     ["Which Elf is the daughter of Finarfin and mother of Celebrían?", "Galadriel", "Arwen", "Lúthien", "Nimrodel", "Galadriel is the daughter of Finarfin and mother of Celebrían."],
     ["What does the word coimas mean?", "Life-bread", "Way of the stars", "Gift of the sea", "Bread of the West", "Coimas means ‘life-bread’ in Quenya."],
     ["What are Elven travelling-cloaks designed to do?", "Blend with their surroundings", "Turn the wearer invisible", "Protect against dragon-fire", "Keep the wearer warm in water", "The grey-green cloaks of Lórien help their wearers blend into the land."],
-    ["What is special about the rope the Elves give Sam?", "It loosens when he calls it", "It glows in the dark", "It can only be cut by mithril", "It pulls its wearer uphill", "Sam finds that the Elven rope slips free when he calls to it."],
+    ["What is special about the rope the Elves of Lothlórien give Sam?", "It loosens when he calls it", "It glows in the dark", "It can only be cut by mithril", "It pulls its wearer uphill", "Sam finds that the Elven rope slips free when he calls to it."],
     ["What is the name of the river beside Lothlórien that flows into the Anduin?", "The Celebrant", "The Bruinen", "The Sirannon", "The Snowbourn", "The Celebrant, or Silverlode, flows from Lothlórien to the Anduin."],
     ["What was Lothlórien’s older name?", "Laurelindórenan", "Imladris", "Mithlond", "Eregion", "Laurelindórenan was an older name for the Golden Wood."],
     ["Which Elf meets the hobbits in the Shire and invites them to travel with his company?", "Gildor Inglorion", "Haldir", "Glorfindel", "Círdan", "Gildor and his company of Elves meet Frodo, Sam, and Pippin in the Shire."],
