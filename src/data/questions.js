@@ -309,7 +309,7 @@ const additionalFactsByTheme = {
     ["Which people make up much of the force that comes from Dol Amroth?", "The Swan-knights", "The Riders of Rohan", "The Rangers of Ithilien", "The Grey Company", "The Swan-knights of Dol Amroth fight in the defence of Minas Tirith."],
     ["What is the name of the mountain range south of Gondor?", "The White Mountains", "The Misty Mountains", "The Grey Mountains", "The Ered Luin", "The White Mountains run along Gondor’s southern border."],
     ["Which seaborne raiders threaten Gondor’s southern coast?", "The Corsairs of Umbar", "The Rohirrim", "The Lossoth", "The Drúedain", "The Corsairs of Umbar raid Gondor’s southern coasts and sail up the Anduin."],
-    ["What is the name of the river-haven at the southern end of Minas Tirith?", "Harlond", "Pelargir", "Edhellond", "Linhir", "Harlond is the river-haven below Minas Tirith where Aragorn’s ships arrive."]
+    ["Why does Pippin swear service to Denethor?", "He feels indebted to Boromir for protecting him and Merry", "He hopes to become King of Gondor", "Gandalf orders him to join the Guard", "He wants to search for the Palantír", "Pippin offers his service to repay Boromir, who died defending him and Merry."]
   ],
   "Rohan": [
     ["Who is Théoden’s only son?", "Théodred", "Éomer", "Thengel", "Háma", "Théodred is Théoden’s son and heir before he is killed in battle."],
