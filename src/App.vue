@@ -82,7 +82,7 @@ import {
   signInWithGoogle,
   signOutUser
 } from "./firebase.js";
-import { isValidSavedProgress, localProgressKey } from "./progress.js";
+import { isSavedProgressNewer, isValidSavedProgress, localProgressKey } from "./progress.js";
 
 const passMark = 70;
 const saveKey = "lotrQuizSavedProgress";
@@ -221,6 +221,7 @@ async function saveProgress({ showStatus = true, cloud = true } = {}) {
   const user = authUser.value;
   const saved = {
     version: 1,
+    savedAt: Date.now(),
     questions: questions.value.map(question => question.prompt),
     currentIndex: currentIndex.value,
     correctCount: correctCount.value,
@@ -358,7 +359,14 @@ async function refreshAccountProgress(user) {
       if (!isValidSavedProgress(cloudSaved, questionBank, themes)) {
         throw new Error("The progress saved to this Google account is invalid.");
       }
-      cacheSavedProgress(cloudSaved, user);
+      const localSaved = readSavedProgress(user);
+      if (localSaved && isSavedProgressNewer(localSaved, cloudSaved)) {
+        await enqueueCloudOperation(() => saveCloudProgress(user, localSaved));
+        if (requestId !== authChangeId) return;
+        cacheSavedProgress(localSaved, user);
+      } else {
+        cacheSavedProgress(cloudSaved, user);
+      }
       resumeAvailable.value = true;
       return;
     }
