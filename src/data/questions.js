@@ -86,7 +86,7 @@ const themeGroups = [
       ["What is Sam’s reaction when Frodo tries to leave the Fellowship alone by boat?", "He follows Frodo into the river", "He returns to Rivendell", "He joins Aragorn’s pursuit", "He takes the Ring from Frodo", "Sam refuses to be left behind and wades into the Anduin after Frodo."],
       ["What is the name of the pass the Company tries before entering Moria?", "The Redhorn Pass", "Cirith Ungol", "The Gap of Rohan", "The Paths of the Dead", "The Company tries the Redhorn Pass over Caradhras before turning back."],
       ["What Elvish word opens the West-gate of Moria?", "Mellon", "Namarie", "Aiya", "Elen síla", "The password on Moria’s West-gate is mellon, the Elvish word for friend."],
-      ["What attacks the Fellowship at the western pool outside Moria?", "The Watcher in the Water", "A Balrog", "A cave-troll", "A brood of Shelob", "The Watcher in the Water seizes Frodo and blocks the Company’s retreat."]
+      ["What attacks the Fellowship at the  Doors of Durin (the West-gate) of Moria?", "The Watcher in the Water", "A Balrog", "A cave-troll", "A brood of Shelob", "The Watcher in the Water seizes Frodo and blocks the Company’s retreat."]
     ]
   },
   {
@@ -397,7 +397,7 @@ const additionalFactsByTheme = {
     ["Which Elf is the daughter of Finarfin and mother of Celebrían?", "Galadriel", "Arwen", "Lúthien", "Nimrodel", "Galadriel is the daughter of Finarfin and mother of Celebrían."],
     ["What does the word coimas mean?", "Life-bread", "Way of the stars", "Gift of the sea", "Bread of the West", "Coimas means ‘life-bread’ in Quenya."],
     ["What are Elven travelling-cloaks designed to do?", "Blend with their surroundings", "Turn the wearer invisible", "Protect against dragon-fire", "Keep the wearer warm in water", "The grey-green cloaks of Lórien help their wearers blend into the land."],
-    ["What is special about the rope the Elves give Sam?", "It loosens when he calls it", "It glows in the dark", "It can only be cut by mithril", "It pulls its wearer uphill", "Sam finds that the Elven rope slips free when he calls to it."],
+    ["What is special about the rope the Elves of Lothlórien give Sam?", "It loosens when he calls it", "It glows in the dark", "It can only be cut by mithril", "It pulls its wearer uphill", "Sam finds that the Elven rope slips free when he calls to it."],
     ["What is the name of the river beside Lothlórien that flows into the Anduin?", "The Celebrant", "The Bruinen", "The Sirannon", "The Snowbourn", "The Celebrant, or Silverlode, flows from Lothlórien to the Anduin."],
     ["What was Lothlórien’s older name?", "Laurelindórenan", "Imladris", "Mithlond", "Eregion", "Laurelindórenan was an older name for the Golden Wood."],
     ["Which Elf meets the hobbits in the Shire and invites them to travel with his company?", "Gildor Inglorion", "Haldir", "Glorfindel", "Círdan", "Gildor and his company of Elves meet Frodo, Sam, and Pippin in the Shire."],
